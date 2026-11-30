@@ -37,7 +37,14 @@ export type Product = {
 export type Category = { id: string; title: string; subtitle: string; icon: IconKey; image: string; products: Product[] };
 const years = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 type ProductInput = Omit<Product, "desc"> & { desc?: string };
-const p = (item: ProductInput): Product => ({ ...item, desc: item.desc ?? `${item.name}. Consulta disponibilidad, versión y acabado con un asesor.` });
+const p = (item: ProductInput): Product => ({
+  ...item,
+  desc: item.desc ?? `${item.name}. Consulta disponibilidad, versión y acabado con un asesor.`,
+  // Every storefront image is cropped directly from the final December catalogs.
+  // This intentionally overrides older workbook, ambient and supplier imagery.
+  image: `/img/catalog-exact/${item.slug}.jpg`,
+  images: undefined,
+});
 
 const toyotaKits: Product[] = [
   p({ slug: "combo-hilux-gr-basic", name: "Kit GR Combo Basic", brand: "Toyota", compatibility: "Toyota Hilux Revo / GR Sport", years: years(2016, 2024), tag: "COMBO", image: "/img/hilux-revo-gr-sport-iii.jpg", fits: ["Hilux", "Revo"], includes: ["Body kit base GR Sport", "Guardafangos GR", "Correlluvias GR", "Neblineros Bi-LED"] }),
@@ -172,13 +179,13 @@ const interiors: Product[] = [
 ];
 
 export const categories: Category[] = [
-  { id: "combos-kits", title: "Combos y kits de conversión", subtitle: "Soluciones completas para transformar la línea del vehículo", icon: "convert", image: "/img/raptor-sunset.jpg", products: [...toyotaKits, ...fordKits] },
-  { id: "faros-delanteros", title: "Faros delanteros", subtitle: "Diseños originales y modificados, por modelo y año", icon: "headlight", image: "/img/led-angel.jpg", products: frontLights },
-  { id: "faros-posteriores", title: "Faros posteriores y regletas", subtitle: "Iluminación posterior Toyota y Ford", icon: "taillight", image: "/img/taillight-glow.jpg", products: rearLights },
-  { id: "iluminacion-auxiliar", title: "DRL e iluminación auxiliar", subtitle: "Luces diurnas, de identidad, freno y neblineros", icon: "led", image: "/img/offroad-lightbar.jpg", products: auxiliary },
-  { id: "exteriores", title: "Rejillas, carrocería y exteriores", subtitle: "Fenders, parachoques, molduras y emblemas", icon: "fender", image: "/img/bullbar.jpg", products: exterior },
-  { id: "proteccion", title: "Protección y accesorios funcionales", subtitle: "Correlluvias, estribos, protectores y tolvas", icon: "step", image: "/img/overland.jpg", products: protection },
-  { id: "interiores", title: "Interiores y conducción", subtitle: "Timones, perillas, pisos y molduras", icon: "wheel", image: "/img/wheel-detail1.jpg", products: interiors },
+  { id: "combos-kits", title: "Combos y kits de conversión", subtitle: "Soluciones completas para transformar la línea del vehículo", icon: "convert", image: "/img/catalog-exact/kit-ranger-f150-raptor-r-2026.jpg", products: [...toyotaKits, ...fordKits] },
+  { id: "faros-delanteros", title: "Faros delanteros", subtitle: "Diseños originales y modificados, por modelo y año", icon: "headlight", image: "/img/catalog-exact/tldhl04.jpg", products: frontLights },
+  { id: "faros-posteriores", title: "Faros posteriores y regletas", subtitle: "Iluminación posterior Toyota y Ford", icon: "taillight", image: "/img/catalog-exact/faros-ranger-modificados-2.jpg", products: rearLights },
+  { id: "iluminacion-auxiliar", title: "DRL e iluminación auxiliar", subtitle: "Luces diurnas, de identidad, freno y neblineros", icon: "led", image: "/img/catalog-exact/drl-rejilla-gr-sport.jpg", products: auxiliary },
+  { id: "exteriores", title: "Rejillas, carrocería y exteriores", subtitle: "Fenders, parachoques, molduras y emblemas", icon: "fender", image: "/img/catalog-exact/rejilla-ranger-raptor-original.jpg", products: exterior },
+  { id: "proteccion", title: "Protección y accesorios funcionales", subtitle: "Correlluvias, estribos, protectores y tolvas", icon: "step", image: "/img/catalog-exact/estribos-exteriores-gr-sport.jpg", products: protection },
+  { id: "interiores", title: "Interiores y conducción", subtitle: "Timones, perillas, pisos y molduras", icon: "wheel", image: "/img/catalog-exact/ttsp02.jpg", products: interiors },
 ];
 
 export type FlatProduct = Product & { id: string; categoryId: string; categoryTitle: string; gallery: string[] };
@@ -204,8 +211,8 @@ export const selectorModels: { label: string; fit: Fit | null; brand: Brand | nu
 ];
 export const needToCategory: Record<string, string> = { "Combo o kit de conversión": "combos-kits", "Faros delanteros": "faros-delanteros", "Faros posteriores": "faros-posteriores", "DRL e iluminación auxiliar": "iluminacion-auxiliar", "Rejillas y exteriores": "exteriores", "Protección y accesorios": "proteccion", Interiores: "interiores" };
 export const gallery = [
-  { src: "/img/hilux-revo-gr-sport-iii.jpg", alt: "Conversión Hilux GR Sport", span: true },
-  { src: "/img/fortuner-legender-gr-2021.jpg", alt: "Conversión Fortuner Legender" },
-  { src: "/img/ranger-f150-r-2026.jpg", alt: "Conversión Ranger F-150 R" },
-  { src: "/img/f150-xlt-2025-raptor-2026.jpg", alt: "Conversión F-150 Raptor" },
+  { src: "/img/catalog-exact/combo-hilux-gr-platinum.jpg", alt: "Combo Hilux GR Sport Platinum", span: true },
+  { src: "/img/catalog-exact/kit-fortuner-legender-gr-upgrade.jpg", alt: "Kit Fortuner Legender" },
+  { src: "/img/catalog-exact/kit-ranger-f150-raptor-r-2026.jpg", alt: "Conversión Ranger F-150 R" },
+  { src: "/img/catalog-exact/f150-rejilla-xlt-2025.jpg", alt: "Componentes de conversión F-150 Raptor" },
 ];
