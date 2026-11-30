@@ -25,7 +25,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function TiendaPage() {
+export default async function TiendaPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const one = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] : value;
   return (
     <>
       <BreadcrumbJsonLd
@@ -34,7 +40,7 @@ export default function TiendaPage() {
           { name: "Catálogo", url: "https://koriakiimport.com/tienda" },
         ]}
       />
-      <Marketplace />
+      <Marketplace initial={{ q: one(params.q), marca: one(params.marca), modelo: one(params.modelo), anio: one(params.anio), categoria: one(params.categoria) }} />
     </>
   );
 }

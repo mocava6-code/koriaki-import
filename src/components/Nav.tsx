@@ -6,8 +6,8 @@ import { waQuote } from "@/lib/wa";
 
 const links = [
   { href: "/tienda",    label: "Catálogo"  },
-  { href: "#catalogo",  label: "Productos" },
-  { href: "#servicios", label: "Servicios" },
+  { href: "/tienda?marca=Toyota",  label: "Toyota" },
+  { href: "/tienda?marca=Ford", label: "Ford" },
   { href: "#contacto",  label: "Contacto"  },
 ];
 
@@ -33,7 +33,7 @@ export function Nav() {
       {!scrolled && (
         <div className="hidden bg-gradient-to-r from-accent via-accent-soft to-accent-2 text-center text-[11px] font-bold uppercase tracking-widest text-black sm:block">
           <div className="mx-auto max-w-7xl px-8 py-2">
-            🚚 Envíos a todo el Perú · Importación directa · Stock en Ate, Lima
+            Envíos a todo el Perú · Venta por unidad, mayorista y concesionario
           </div>
         </div>
       )}

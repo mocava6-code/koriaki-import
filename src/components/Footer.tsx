@@ -9,9 +9,9 @@ export function Footer() {
         <Logo size="sm" />
 
         <p className="text-center text-xs leading-relaxed text-white/40">
-          Kits de conversión · Faros LED · Accesorios 4x4
+          Kits de conversión · Iluminación · Accesorios
           <span className="mx-2 text-white/20">·</span>
-          Toyota y Ford · Ate, Lima
+          Toyota y Ford · Cotización por WhatsApp
         </p>
 
         <div className="flex items-center gap-5 text-sm text-white/55">

@@ -1,38 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Anton, Oswald, Cinzel } from "next/font/google";
 import "./globals.css";
 import {
   OrganizationJsonLd,
   LocalBusinessJsonLd,
   WebSiteJsonLd,
 } from "@/components/JsonLd";
-
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const anton = Anton({
-  variable: "--font-display",
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const oswald = Oswald({
-  variable: "--font-cond",
-  weight: ["500", "600", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const cinzel = Cinzel({
-  variable: "--font-serif",
-  weight: ["500", "600", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
+import { Analytics } from "@/components/Analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://koriakiimport.com"),
@@ -41,14 +14,14 @@ export const metadata: Metadata = {
     template: "%s | KORIAKI IMPORT",
   },
   description:
-    "Importadores y distribuidores de kits de conversión, faros LED, parachoques, guardafangos y accesorios exteriores para Toyota Hilux, Fortuner, Prado y Ford Ranger. Stock en Lima, envíos a todo el Perú.",
+    "Catálogo digital y cotización de kits de conversión, faros, iluminación y accesorios para Toyota Hilux, Fortuner, Ford Ranger y F-150. Envíos a todo el Perú.",
   keywords: [
     "kit conversión Hilux GR Sport",
     "kit conversión Fortuner Legender",
     "kit conversión Ranger F150",
     "faros LED Hilux",
     "faros LED Fortuner",
-    "parachoques Hilux",
+    "parachoques Ranger",
     "guardafangos Hilux",
     "accesorios Toyota Hilux Lima",
     "accesorios Ford Ranger Lima",
@@ -65,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "KORIAKI IMPORT — Kits de Conversión y Accesorios 4x4",
     description:
-      "Importadores de kits de conversión y accesorios exteriores premium para Toyota Hilux, Fortuner, Prado y Ford Ranger. Stock disponible en Lima, Perú.",
+      "Catálogo digital de kits de conversión, iluminación y accesorios para Toyota Hilux, Fortuner, Ford Ranger y F-150. Cotización personalizada por WhatsApp.",
     type: "website",
     locale: "es_PE",
     siteName: "KORIAKI IMPORT",
@@ -83,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KORIAKI IMPORT — Kits de Conversión y Accesorios 4x4",
     description:
-      "Importadores de kits de conversión y accesorios exteriores premium para Toyota y Ford. Stock en Lima, Perú.",
+      "Catálogo y cotización de kits de conversión y accesorios para Toyota y Ford. Atención por WhatsApp y envíos a todo el Perú.",
     images: ["/img/raptor-sunset.jpg"],
   },
   robots: {
@@ -105,11 +78,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      className={`${inter.variable} ${anton.variable} ${oswald.variable} ${cinzel.variable} h-full antialiased`}
-    >
+    <html lang="es" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
+        <Analytics />
         {/* Global structured data — present on every page */}
         <OrganizationJsonLd />
         <LocalBusinessJsonLd />

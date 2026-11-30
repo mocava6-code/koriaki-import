@@ -6,7 +6,7 @@
  */
 
 const BASE = "https://koriakiimport.com";
-const LOGO = `${BASE}/img/LOGO-HORIZONTAL.png`;
+const LOGO = `${BASE}/img/logo-horizontal-cropped.png`;
 
 // ─── Reusable address ────────────────────────────────────────────────────────
 
@@ -30,11 +30,11 @@ export function OrganizationJsonLd() {
     logo: {
       "@type": "ImageObject",
       url: LOGO,
-      width: 400,
-      height: 100,
+      width: 920,
+      height: 250,
     },
     description:
-      "Importadores y distribuidores de kits de conversión y accesorios exteriores premium para Toyota Hilux, Fortuner, Prado y Ford Ranger. Stock en Lima, Perú.",
+      "Importadores y distribuidores de kits de conversión, iluminación y accesorios para Toyota y Ford en Perú.",
     address,
     telephone: "+51976382433",
     email: "koriakioperaciones@gmail.com",
@@ -64,7 +64,7 @@ export function LocalBusinessJsonLd() {
     image: `${BASE}/img/raptor-sunset.jpg`,
     logo: LOGO,
     description:
-      "Importadores directos de kits de conversión, faros LED, parachoques y accesorios exteriores premium para Toyota y Ford. Almacén en Ate, Lima.",
+      "Catálogo y cotización de kits de conversión, iluminación y accesorios para Toyota y Ford. Atención desde Ate, Lima.",
     address,
     telephone: "+51976382433",
     email: "koriakioperaciones@gmail.com",
@@ -76,20 +76,11 @@ export function LocalBusinessJsonLd() {
         closes: "18:00",
       },
     ],
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "-12.0291",
-      longitude: "-76.9638",
-    },
-    priceRange: "$$",
-    servesCuisine: undefined,
     sameAs: ["https://www.instagram.com/koriaki.import"],
     areaServed: {
       "@type": "Country",
       name: "Peru",
     },
-    hasMap:
-      "https://www.google.com/maps/search/?api=1&query=Separadora+Industrial+Ate+Lima",
   };
   return (
     <script
@@ -194,16 +185,7 @@ export function ProductJsonLd({
       name: "Compatible con",
       value: fit,
     })),
-    seller: {
-      "@id": `${BASE}/#business`,
-    },
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      seller: { "@id": `${BASE}/#business` },
-      areaServed: { "@type": "Country", name: "Peru" },
-      // No price exposed — quotation-based business model
-    },
+    seller: { "@id": `${BASE}/#business` },
   };
   return (
     <script

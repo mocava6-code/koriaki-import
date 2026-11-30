@@ -1,10 +1,10 @@
 import Image from "next/image";
 
 const sizes = {
-  sm: { w: 120, h: 40 },
-  md: { w: 150, h: 50 },
-  lg: { w: 190, h: 63 },
-  xl: { w: 240, h: 80 },
+  sm: { w: 120, h: 33 },
+  md: { w: 150, h: 41 },
+  lg: { w: 190, h: 52 },
+  xl: { w: 240, h: 65 },
 };
 
 export function Logo({
@@ -17,7 +17,7 @@ export function Logo({
   const { w, h } = sizes[size];
   return (
     <Image
-      src="/img/LOGO-HORIZONTAL.png"
+      src="/img/logo-horizontal-cropped.png"
       alt="Koriaki Import"
       width={w}
       height={h}

@@ -118,14 +118,19 @@ export interface ProductQuoteParams {
   name: string;
   categoryTitle: string;
   fits: string[];
+  sku?: string;
+  compatibility?: string;
+  channel?: SalesChannel;
 }
 
-export function waProduct({ name, categoryTitle, fits }: ProductQuoteParams): string {
+export type SalesChannel = "unidad" | "mayorista" | "concesionario";
+
+export function waProduct({ name, categoryTitle, fits, sku, compatibility, channel = "unidad" }: ProductQuoteParams): string {
   const compatible = fits.filter((f) => f !== "Universal").join(" / ");
 
-  const message = `Hola KORIAKI IMPORT 👋 Me interesa cotizar: *${name}* (${categoryTitle})${
-    compatible ? ` — compatible con ${compatible}` : ""
-  }. ¿Tienen disponibilidad?`;
+  const message = `Hola KORIAKI IMPORT 👋 Me interesa cotizar por *${channel}*: *${name}*${sku ? ` [${sku}]` : ""} (${categoryTitle})${
+    compatibility ? ` — ${compatibility}` : compatible ? ` — compatible con ${compatible}` : ""
+  }. Mi vehículo es: ____ / año: ____. ¿Pueden validar compatibilidad, disponibilidad y precio vigente?`;
 
   const rep = detectRepresentative(
     `${name} ${categoryTitle} ${fits.join(" ")}`
@@ -141,20 +146,21 @@ export function waProduct({ name, categoryTitle, fits }: ProductQuoteParams): st
 
 export interface QuotationItem {
   name: string;
+  sku?: string;
   qty: number;
   fits?: string[];
 }
 
-export function waQuotationList(items: QuotationItem[]): string {
+export function waQuotationList(items: QuotationItem[], channel: SalesChannel = "unidad"): string {
   if (!items.length) return waContact;
   const lines = items
-    .map((i) => `  • ${i.name}${i.qty > 1 ? ` (x${i.qty})` : ""}`)
+    .map((i) => `  • ${i.name}${i.sku ? ` [${i.sku}]` : ""} · cantidad ${i.qty}`)
     .join("\n");
   const context = items
     .map((i) => `${i.name} ${(i.fits ?? []).join(" ")}`)
     .join(" ");
   return waUrl(
-    `Hola KORIAKI IMPORT 👋 Quisiera cotizar los siguientes productos:\n\n${lines}\n\n¿Pueden confirmar disponibilidad y enviarme precios?`,
+    `Hola KORIAKI IMPORT 👋 Quisiera una cotización por *${channel}* de los siguientes productos:\n\n${lines}\n\nMi vehículo es: ____\nAño / versión: ____\n\n¿Pueden validar compatibilidad, disponibilidad y precio vigente?`,
     resolvePhone(context)
   );
 }

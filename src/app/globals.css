@@ -7,6 +7,10 @@
   --accent: #c8a24a;       /* brand gold — KORIAKI IMPORT */
   --accent-soft: #e3c270;  /* lighter gold */
   --accent-2: #e6c976;     /* warmest gold — highlights */
+  --font-koriaki-sans: Arial, Helvetica, sans-serif;
+  --font-koriaki-display: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --font-koriaki-cond: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+  --font-koriaki-serif: Georgia, "Times New Roman", serif;
 }
 
 @theme inline {
@@ -16,10 +20,10 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-2: var(--accent-2);
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
-  --font-cond: var(--font-cond);
-  --font-serif: var(--font-serif);
+  --font-sans: var(--font-koriaki-sans);
+  --font-display: var(--font-koriaki-display);
+  --font-cond: var(--font-koriaki-cond);
+  --font-serif: var(--font-koriaki-serif);
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
@@ -38,7 +42,7 @@ html::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 9999px
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, Arial, sans-serif;
+  font-family: var(--font-koriaki-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -52,7 +56,7 @@ body {
 
 /* Anton — condensed impact headlines */
 .font-display {
-  font-family: var(--font-display), Impact, sans-serif;
+  font-family: var(--font-koriaki-display);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 0.95;
@@ -60,12 +64,12 @@ body {
 
 /* Oswald — UI labels, sub-headers */
 .font-cond {
-  font-family: var(--font-cond), system-ui, sans-serif;
+  font-family: var(--font-koriaki-cond);
 }
 
 /* Eyebrow labels — tight uppercase tracking, Oswald */
 .eyebrow {
-  font-family: var(--font-cond), system-ui, sans-serif;
+  font-family: var(--font-koriaki-cond);
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
