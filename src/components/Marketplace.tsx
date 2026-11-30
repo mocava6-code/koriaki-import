@@ -70,7 +70,7 @@ export function Marketplace({ initial = {} }: { initial?: CatalogInitial }) {
         </div>
       </section>
 
-      <section className="sticky top-16 z-30 border-b border-white/10 bg-background/95 backdrop-blur-xl md:top-20">
+      <section className="border-b border-white/10 bg-background">
         <div className="mx-auto max-w-7xl px-5 py-4 sm:px-8">
           <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))_auto]">
             <label className="relative">
